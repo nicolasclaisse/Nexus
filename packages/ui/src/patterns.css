@@ -1,0 +1,206 @@
+/* Motifs partagés par au moins deux modules du QG : remontés ici pour qu'un module n'ait plus
+   à recopier le socle. Sélecteurs à plat, en (0,1,0) : une règle de module, imbriquée sous son
+   `-root`, l'emporte toujours - dans le shell comme en mode autonome. */
+
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+thead th {
+  background: var(--panel); text-align: left; padding: 8px 12px; font-size: 10.5px;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-soft);
+  border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+tbody td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:last-child td { border-bottom: 0; }
+
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+
+.notice {
+  border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent);
+  border-left: 3px solid var(--warn);
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+  padding: 12px 16px; border-radius: 0 7px 7px 0; font-size: 13.5px; line-height: 1.6;
+  color: var(--text-soft);
+  max-width: 900px; margin: 24px auto 0;
+}
+.notice.warn {
+  border-left-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  margin-bottom: 20px;
+}
+
+.tabs { display: flex; gap: 5px; }
+.tabs button {
+  flex: 1; border: 1px solid var(--line); background: transparent; color: var(--text-soft);
+  font: inherit; font-size: 12px; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+.tabs button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tabs button:disabled { opacity: 0.4; cursor: default; }
+.tabs button:focus-visible { outline: 2px solid var(--info); outline-offset: 1px; }
+
+.search {
+  position: relative;
+}
+.search input {
+  width: 100%;
+  padding: 9px 11px 9px 30px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+.search input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.search svg {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--text-faint);
+  stroke-width: 2;
+}
+
+.request-list { flex: 1; overflow-y: auto; padding: 8px 8px 24px; min-height: 0; }
+.request-item {
+  display: block; width: 100%; text-align: left; border: 0; background: transparent; color: var(--text);
+  font: inherit; padding: 8px 10px; border-radius: 7px; cursor: pointer; line-height: 1.35;
+}
+.request-item:hover { background: var(--panel); }
+.request-item[aria-current='true'] {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.request-top { display: flex; align-items: center; gap: 7px; }
+.request-status { font-size: 12.5px; font-weight: 600; }
+.request-meta { display: block; font-size: 10.5px; color: var(--text-faint); font-family: var(--mono); margin-top: 3px; }
+
+.pr-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: baseline;
+  font-size: 10.5px;
+  color: var(--text-faint);
+  font-family: var(--mono);
+  margin-top: 4px;
+}
+
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+.dot.ok { background: var(--ok); }
+.dot.off { background: var(--warn); }
+.dot.wait { background: var(--wait); }
+
+/* La fiche prend la place disponible : elle est faite de tableaux et de listes de champs, pas de
+   prose. Les messages, eux, restent étroits pour rester lisibles. */
+.detail { max-width: min(1500px, 100%); margin: 0 auto; padding: 32px 36px 100px; }
+.detail-head { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; }
+.detail-head h1 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
+
+.section { margin-bottom: 26px; }
+.section h2 {
+  font-size: 13px; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-soft);
+}
+.section-note { margin: -4px 0 10px; font-size: 11.5px; color: var(--text-faint); }
+
+/* Colonnes de largeur bornée plutôt que deux colonnes étirées : sur une fiche large, `1fr`
+   éloignait l'étiquette de sa valeur au point qu'on ne les reliait plus. La grille en ajoute
+   maintenant une troisième ou une quatrième au lieu de distendre les deux existantes. */
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 440px));
+  gap: 8px 28px;
+  margin: 0;
+}
+.field { display: flex; gap: 10px; align-items: baseline; border-bottom: 1px dotted var(--line); padding-bottom: 5px; }
+.field dt { flex: 0 0 130px; font-size: 11.5px; color: var(--text-faint); }
+.field dd { margin: 0; font-size: 13.5px; }
+
+.wizard-link {
+  display: inline-block; font-family: var(--mono); font-size: 12px; color: var(--info);
+  text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--info) 40%, transparent);
+  margin-bottom: 12px; word-break: break-all;
+}
+.wizard-link:hover { border-bottom-color: var(--info); }
+
+.snapshot { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
+.snapshot-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+
+/* La production doit se voir sans avoir à lire : un liseré sur toute la hauteur de la colonne. */
+
+.live-warning {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--warn);
+  border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent);
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+  border-radius: 6px;
+  padding: 5px 9px;
+}
+
+/* ---------- actions de développement ---------- */
+
+.dev-actions {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 12px; margin-bottom: 18px;
+  border: 1px solid var(--line); border-radius: 9px;
+  background: color-mix(in srgb, var(--panel) 70%, var(--bg));
+  box-shadow: inset 3px 0 0 var(--wait);
+}
+.dev-label {
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-faint);
+}
+.dev-actions button {
+  font: inherit; font-size: 12px; font-weight: 550; padding: 6px 12px;
+  border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line-strong); background: var(--panel); color: var(--text);
+}
+.dev-actions button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-soft); }
+.dev-actions button:disabled { opacity: 0.55; cursor: default; }
+.dev-result { font-size: 12px; font-variant-numeric: tabular-nums; }
+.dev-result.ok { color: var(--ok); }
+.dev-result.off { color: var(--warn); }
+
+/* ---------- aperçu des courriels ---------- */
+
+.email-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.email-tabs button {
+  border: 1px solid var(--line); background: transparent; color: var(--text-soft);
+  font: inherit; font-size: 12px; padding: 5px 11px; border-radius: 7px; cursor: pointer;
+}
+.email-tabs button[aria-pressed='true'] { color: var(--accent-soft); border-color: var(--accent); }
+.email-tabs button:disabled { opacity: 0.5; cursor: default; }
+.email-tabs button:focus-visible { outline: 2px solid var(--info); outline-offset: 1px; }
+
+/* Le gabarit porte ses propres styles : sans cloisonnement il déborderait sur le back-office. */
+.email-frame {
+  width: 100%; height: 620px; border: 1px solid var(--line); border-radius: 8px;
+  background: #fff;
+}
+
+.back {
+  background: transparent; border: 0; color: var(--text-faint);
+  cursor: pointer; font-size: 12px; padding: 0;
+}
+.back:hover { color: var(--accent-soft); }
+
+.toggle {
+  font: inherit; font-size: 11.5px; padding: 3px 10px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 5px;
+  background: transparent; color: var(--text-faint);
+}
+.toggle:hover { color: var(--accent-soft); border-color: var(--accent); }
+
+.runs { display: flex; flex-direction: column; gap: 8px; }
+
+@media (max-width: 900px) {
+  .fields { grid-template-columns: 1fr; }
+}

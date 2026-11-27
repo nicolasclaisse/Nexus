@@ -1,0 +1,21 @@
+.nexus-settings { display: grid; align-content: start; gap: 16px; width: 100%; max-width: 800px; }
+.nexus-settings-title { margin: 0; color: var(--text); font-size: 20px; font-weight: 700; line-height: 1.3; }
+.nexus-settings-field { display: grid; gap: 6px; min-width: 0; }
+.nexus-settings-field label { color: var(--text-soft); font-size: 12px; font-weight: 500; }
+.nexus-settings-hint { margin: 0; color: var(--text-faint); font-size: 11px; }
+.nexus-settings-actions, .nexus-settings-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.nexus-settings-actions { justify-content: space-between; }
+.nexus-settings-toolbar > input { flex: 1 1 180px; min-width: 0; }
+.nexus-settings-dialog { width: min(800px, calc(100vw - 32px)); max-height: min(85vh, 900px); overflow: hidden; }
+.nexus-settings-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px 4px; }
+.nexus-settings-dialog-header .nexus-settings-dialog-title { margin: 0; font-size: 14px; line-height: 1.3; font-weight: 600; color: var(--text); }
+button.nexus-settings-close.nexus-settings-close { width: 20px; height: 20px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--text-faint); font-size: 16px; line-height: 1; cursor: pointer; }
+button.nexus-settings-close.nexus-settings-close:hover:not(:disabled) { color: var(--text); background: var(--panel); }
+button.nexus-settings-close.nexus-settings-close:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+.nexus-settings-dialog-body { overflow-y: auto; padding: 16px; min-height: 0; }
+.nexus-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+button.nexus-settings-trigger.nexus-settings-trigger { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 30px; height: 30px; padding: 5px; border: 0; border-radius: 6px; color: var(--text-faint); background: transparent; cursor: pointer; }
+button.nexus-settings-trigger.nexus-settings-trigger:hover:not(:disabled) { color: var(--accent-soft); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+button.nexus-settings-trigger.nexus-settings-trigger:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+button.nexus-settings-trigger.nexus-settings-trigger:disabled { opacity: .45; cursor: default; }
+.nexus-settings-trigger svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }

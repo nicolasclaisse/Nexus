@@ -1,0 +1,23 @@
+.markdown-app { height:100vh; background:var(--bg); color:var(--text); }
+.markdown-app aside h2 { margin:0; font-size:15px; font-weight:700; }
+.markdown-app .path { color:var(--text-soft); overflow-wrap:anywhere; font-size:12px; }
+.markdown-folder-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.markdown-app nav { margin-top:8px; }
+.markdown-tree { display:grid; gap:2px; }
+.markdown-tree-children { margin-left:12px; padding-left:5px; border-left:1px solid var(--line); }
+.markdown-tree-note { display:block; padding:6px 10px; color:var(--text-faint); font-size:11px; overflow-wrap:anywhere; }
+.markdown-tree-row { display:flex; align-items:center; min-width:0; }
+.markdown-tree-row > button:not(.markdown-root-remove) { flex:1; min-width:0; }
+button.markdown-root-remove.markdown-root-remove { flex:0 0 auto; width:28px; height:28px; padding:0; border:0; border-radius:5px; background:transparent; color:var(--warn); font-size:19px; line-height:1; cursor:pointer; }
+button.markdown-root-remove.markdown-root-remove:hover { color:var(--warn); background:var(--panel); }
+button.markdown-root-remove.markdown-root-remove:focus-visible { outline:2px solid var(--info); outline-offset:2px; }
+.markdown-add-root { width:100%; margin:12px 0 0; }
+.markdown-add-root svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
+.markdown-main { padding:20px; }
+.markdown-content { max-width:900px; line-height:1.65; overflow-wrap:anywhere; }
+.markdown-content h1,.markdown-content h2,.markdown-content h3 { font-weight:700; margin:1.1em 0 .5em; }
+.markdown-content h1 { font-size:2em; }.markdown-content h2 { font-size:1.5em; }.markdown-content h3 { font-size:1.2em; }
+.markdown-content p,.markdown-content ul,.markdown-content ol,.markdown-content pre,.markdown-content blockquote { margin:.8em 0; }
+.markdown-content ul,.markdown-content ol { padding-left:1.6em; list-style:revert; }
+.markdown-content pre { overflow:auto; background:var(--code-bg); padding:14px; border-radius:8px; }
+.markdown-content a { color:var(--accent-soft); text-decoration:underline; }

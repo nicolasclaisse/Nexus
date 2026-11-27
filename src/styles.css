@@ -1,0 +1,173 @@
+/* Le hub : un rail étroit de modules, puis le module courant sur toute la place restante. */
+/* `min-height: 0` à chaque étage : sans lui, une grille laisse ses enfants grandir et c'est
+   la page entière qui défile au lieu de la seule barre latérale. */
+.hub { height: 100%; display: grid; grid-template-columns: 52px 1fr; grid-template-rows: 100%; min-height: 0; }
+.module { height: 100%; min-width: 0; min-height: 0; }
+
+.rail {
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 8px;
+}
+.rail-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 4px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-faint);
+  font: inherit;
+  cursor: pointer;
+}
+/* Le remplissage vit sur l'icône, pas sur la cellule : c'est le carré qui porte le signal,
+   la cellule reste transparente. Le `border: 1px solid transparent` de `.rail-item` demeure,
+   uniquement pour éviter un décalage d'un pixel entre les modules. */
+/* Le survol annonce le résultat du clic : il prend l'aspect de l'état actif, en plus discret. */
+.rail-item:hover:not(:disabled) { color: var(--accent-soft); }
+.rail-item:hover:not(:disabled) .rail-icon {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.rail-item[aria-current='true'] { color: var(--accent-soft); }
+.rail-item[aria-current='true'] .rail-icon {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+/* Survoler le module actif doit le renforcer, jamais le ramener au gris du survol ordinaire. */
+.rail-item[aria-current='true']:hover .rail-icon {
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
+}
+.rail-item:disabled { opacity: 0.35; cursor: default; }
+.rail-item:focus-visible { outline: 2px solid var(--info); outline-offset: 1px; }
+.rail-icon {
+  width: 26px; height: 26px; display: grid; place-items: center;
+  border-radius: 7px; border: 1px solid currentColor;
+  font-family: var(--mono); font-size: 12px; font-weight: 700;
+}
+.rail-icon svg { pointer-events: none; }
+.rail-item.is-dragging { opacity: .4; cursor: grabbing; }
+.rail-item.drop-before::before, .rail-item.drop-after::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 2px;
+  background: var(--accent); border-radius: 2px; pointer-events: none;
+}
+.rail-item.drop-before::before { top: -3px; }
+.rail-item.drop-after::after { bottom: -3px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 900px) {
+  .hub { grid-template-columns: 56px 1fr; }
+}
+
+.module-crash {
+  background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px;
+  padding: 12px; font-family: var(--mono); font-size: 11.5px; line-height: 1.5;
+  white-space: pre-wrap; word-break: break-word; max-height: 50vh; overflow: auto;
+  color: var(--text-soft); margin: 14px 0;
+}
+
+/* Sur écran large, la marge intérieure est resserrée : elle coûtait les 32 px qui manquaient à un
+   tableau de 7 colonnes pour tenir sans défilement. Tout se décale ensemble, l'alignement tient. */
+@media (min-width: 1100px) {
+  .doc { padding-inline: 20px; }
+}
+
+
+.rail-settings { margin-top: auto; }
+.rail-settings .rail-icon { border: 0; }
+.settings-page { height: 100%; overflow-y: auto; box-sizing: border-box; padding: 32px; }
+.connections-settings { margin-top: 32px; }
+.settings-page > section { max-width: 640px; }
+.settings-card { padding: 18px; border: 1px solid var(--line); background: var(--code-bg); border-radius: 12px; }
+.settings-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; cursor: pointer; font-size: 14px; }
+.settings-description { display: block; color: var(--text-soft); font-size: 12px; line-height: 1.6; margin-top: 6px; }
+.settings-toggle-row input { appearance: none; flex-shrink: 0; width: 36px; height: 22px; padding: 2px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); cursor: pointer; }
+.settings-toggle-row input::before { content: ''; display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--text-soft); transition: transform .12s; }
+.settings-toggle-row input:checked { background: var(--accent); border-color: var(--accent); }
+.settings-toggle-row input:checked::before { transform: translateX(14px); background: #fff; }
+.settings-toggle-row input:disabled { opacity: .45; cursor: default; }
+.settings-toggle-row input:focus-visible { outline: 2px solid var(--info); outline-offset: 3px; }
+.settings-error { color: var(--warn); font-size: 12px; margin-top: 12px; }
+
+.reservations-page { height: 100%; overflow-y: auto; box-sizing: border-box; padding: 28px 32px; }
+.reservations-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.reservations-meta { display: flex; gap: 18px; flex-wrap: wrap; min-height: 18px; margin: 18px 0 24px; color: var(--text-soft); font-size: 12px; }
+.reservations-meta span:last-child { margin-left: auto; color: var(--text-faint); }
+.reservations-grid { display: grid; max-width: 1180px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); grid-auto-rows: 1fr; gap: 16px; }
+.reservation-card { min-width: 0; min-height: 300px; padding: 18px; display: flex; flex-direction: column; border: 1px solid var(--line); border-top-width: 2px; border-radius: 12px; background: var(--code-bg); }
+.reservation-card.is-reserved { border-top-color: color-mix(in srgb, var(--accent) 65%, var(--line)); }
+.reservation-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.reservation-task { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; min-height: 3em; }
+.reservation-footer { margin-top: auto; padding-top: 20px; }
+.reservation-owner { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 4px; }
+.reservation-owner > p { flex-basis: 100%; }
+.reservation-owner code { flex: 1; min-width: 0; color: var(--text-soft); font-family: var(--mono); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; user-select: all; }
+@media (max-width: 700px) { .reservations-page { padding: 20px; } .reservations-heading { align-items: flex-start; } }
+
+.ports-page { height: 100%; overflow-y: auto; box-sizing: border-box; padding: 28px 32px; }
+.ports-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.ports-summary { display: flex; flex-wrap: wrap; gap: 18px; margin: 20px 0; min-height: 18px; color: var(--text-soft); font-size: 12px; }
+.ports-summary span:last-child { margin-left: auto; color: var(--text-faint); }
+.ports-filters { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(180px, 240px) repeat(2, minmax(130px, 180px)); gap: 10px; margin: 20px 0; }
+.ports-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+.ports-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+.ports-table th { padding: 12px 16px; background: var(--code-bg); font-size: 11px; color: var(--text-faint); font-weight: 600; white-space: nowrap; }
+.ports-table td { padding: 12px 16px; border-top: 1px solid var(--line); vertical-align: middle; }
+.ports-table td strong { font-weight: 500; }
+.ports-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 4%, transparent); }
+.ports-number { font-family: var(--mono); font-weight: 600; }
+.ports-muted { color: var(--text-faint); font-size: 11px; margin-top: 4px; }
+.ports-memory { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ports-protected { color: var(--text-faint); font-size: 10px; margin-top: 4px; }
+@media (max-width: 1050px) { .ports-filters { grid-template-columns: 1fr 1fr; } .ports-page { padding: 20px; } }
+
+.services-page { height: 100%; overflow-y: auto; box-sizing: border-box; padding: 28px 32px; }
+.services-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+.services-grid { display: grid; max-width: 1240px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.service-card { display: flex; flex-direction: column; min-width: 0; min-height: 230px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--code-bg); }
+.service-card-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.service-details { display: flex; flex-wrap: wrap; gap: 16px; margin: 18px 0 24px; font-size: 12px; color: var(--text-faint); }
+@media(max-width:700px) { .services-page { padding: 20px; } }
+
+.settings-page > .services-embedded { max-width: 1240px; }
+.services-embedded { height: auto; overflow: visible; padding: 0; margin-top: 32px; }
+.reservation-repos { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
+.reservation-repo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 12px; }
+.reservation-repo-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reservation-repo-graph { display: flex; align-items: center; gap: 5px; color: var(--text-soft); font-family: var(--mono); white-space: nowrap; }
+.reservation-graph-line { width: 24px; height: 2px; background: var(--line); }
+.reservation-repo-unknown { color: var(--text-faint); }
+.reservation-details .repos { display: flex; flex-direction: column; gap: 8px; }
+.reservation-details .repo-card { border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 11px; overflow-wrap: anywhere; }
+.reservation-details .repo-state, .reservation-details .repo-actions { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
+
+.addon-frame { display: block; width: 100%; height: 100%; border: 0; background: var(--bg); }
+.music-host { height:100%; padding:24px; }
+.addons-home { min-height: 320px; display: grid; grid-template-columns: 1fr 1fr; overflow-y: auto; }
+.settings-page > .addons-settings { max-width: 1240px; }
+.addons-home-pane { min-width: 0; display: flex; align-items: center; justify-content: center; padding: 48px; }
+.addons-home-pane + .addons-home-pane { border-left: 1px solid var(--line); }
+.addons-home-content { width: min(100%, 360px); }
+.addons-dialog .addons-home-pane { padding: 32px; }
+.addons-home-empty { margin-top: 28px; font-size: 13px; }
+@media (max-width: 700px) {
+  .addons-home { grid-template-columns: 1fr; }
+  .addons-home-pane { min-height: 240px; padding: 28px; }
+  .addons-home-pane + .addons-home-pane { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+.settings-page.is-empty { padding: 0; }
+.settings-page.is-empty > .addons-settings { max-width: none; height: 100%; }
+.settings-page.is-empty .addons-home { height: 100%; }
+
+.addons-market-list { display: grid; gap: 10px; margin-top: 24px; }
+.addons-market-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.addons-home-error { grid-column: 1 / -1; padding: 0 24px; }

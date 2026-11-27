@@ -1,0 +1,14 @@
+{
+  "name": "@qg/http",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./client": "./src/client.js",
+    "./server": "./src/server.mjs",
+    "./cache": "./src/cache.mjs",
+    "./process": "./src/process.mjs",
+    "./read-requests": "./src/read-requests.js",
+    "./shared-read": "./src/shared-read.mjs"
+  }
+}

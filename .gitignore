@@ -1,0 +1,35 @@
+node_modules
+dist
+.changelog/
+.archives/
+.settings/
+
+.electron-test/
+
+# Add-ons officiels construits localement
+/.build/
+
+# Archives de distribution locales
+.release/
+.qg-addon-origin.json
+
+# Anciennes applications et données privées, conservées localement
+/modules/
+/packages/checkout/
+/packages/modes/
+/src/Reservations.jsx
+/src/ReservationRepos.jsx
+/README.private.md
+/docs/internal-addons.md
+/ADDON-DEV.md
+/scripts/install-app.mjs
+/scripts/install-electron-test.mjs
+/scripts/install-electron-addon.mjs
+
+/extensions/
+
+# Local configuration and credentials
+server/env.local.mjs
+server/env.local.mjs.exemple
+.env
+.env.*

@@ -1,0 +1,42 @@
+name: Release add-on
+
+on:
+  push:
+    tags:
+      - 'addon/devdash/v*'
+      - 'addon/github/v*'
+      - 'addon/markdown/v*'
+      - 'addon/trello/v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: corepack enable
+      - run: yarn install --frozen-lockfile
+      - name: Validate version
+        id: addon
+        shell: bash
+        run: |
+          id="${GITHUB_REF_NAME#addon/}"
+          id="${id%%/*}"
+          [[ "$id" == devdash || "$id" == github || "$id" == markdown || "$id" == trello ]] || exit 1
+          version=$(node -p "require('./addons/$id/qg-addon.json').version")
+          [[ "$GITHUB_REF_NAME" == "addon/$id/v$version" ]] || { echo "Tag and manifest versions differ"; exit 1; }
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+      - run: yarn build:electron
+      - run: yarn test
+      - run: yarn build:${{ steps.addon.outputs.id }}-release
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id="${{ steps.addon.outputs.id }}"
+          gh release create "$GITHUB_REF_NAME" ".release/$id-"*.zip ".release/$id-"*.sha256 --title "$id ${GITHUB_REF_NAME##*/}" --generate-notes

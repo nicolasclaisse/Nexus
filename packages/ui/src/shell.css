@@ -1,0 +1,175 @@
+/* Socle commun du QG : la coquille partagée par tous les modules.
+   Extrait de src/styles.css le 2026-09-07, source de vérité unique. */
+
+.sidebar { border-right: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; min-height: 0; }
+.sidebar-head { padding: 16px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 11px; }
+.brand { display: flex; align-items: baseline; gap: 8px; }
+.brand b { font-size: 15px; }
+.brand span { font-size: 11px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.sidebar-note { font-size: 11px; color: var(--text-faint); line-height: 1.45; }
+.main { overflow-y: auto; min-height: 0; }
+.module-crash-panel { grid-column: 1 / -1; }
+.intro, .empty { max-width: 900px; margin: 0 auto; padding: 32px 36px 100px; }
+.intro { color: var(--text-soft); font-size: 14px; line-height: 1.7; max-width: 56ch; }
+.empty { color: var(--text-faint); font-size: 13px; }
+.plan-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 8px 24px;
+  min-height: 0;
+}
+.group-label {
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  padding: 14px 8px 6px;
+  font-weight: 700;
+}
+.plan-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  padding: 8px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  line-height: 1.35;
+}
+.plan-item:hover {
+  background: var(--panel);
+}
+.plan-item[aria-current='true'] {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.plan-item:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: -2px;
+}
+.plan-title {
+  font-size: 13px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.plan-meta {
+  font-size: 10.5px;
+  color: var(--text-faint);
+  font-family: var(--mono);
+  margin-top: 2px;
+  display: block;
+}
+.plan-item mark {
+  background: color-mix(in srgb, var(--info) 32%, transparent);
+  color: inherit;
+  border-radius: 2px;
+}
+.doc {
+  /* Le document prend la place disponible plutôt qu'une fraction : mesuré le 2026-08-14, un
+     tableau de 7 colonnes réclame 1080 px et n'en obtenait que 856 à 66 %, avec 480 px inutilisés
+     à côté. Le confort de lecture est assuré par la mesure du texte, pas par la largeur du cadre. */
+  max-width: min(1500px, 100%);
+  margin: 0 auto;
+  padding: 20px 20px 60px;
+}
+.breadcrumb {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-faint);
+  margin-bottom: 22px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.doc-actions {
+  display: inline-flex;
+}
+.doc-actions .reload:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.doc-actions .reload:last-child {
+  border-radius: 0 6px 6px 0;
+  margin-left: -1px;
+}
+.doc-actions .reload:hover {
+  position: relative;
+}
+.reload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+.reload:hover {
+  color: var(--accent-soft);
+  border-color: var(--accent);
+}
+.reload:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: 1px;
+}
+.reload svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pane-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.pane-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.pane-label.mine {
+  color: var(--info);
+  border: 1px solid color-mix(in srgb, var(--info) 45%, transparent);
+}
+.pane-label.base {
+  color: var(--text-faint);
+  border: 1px solid var(--line);
+}
+.pane-label.theirs {
+  color: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.pane-count {
+  font-size: 11px;
+  color: var(--text-faint);
+  font-family: var(--mono);
+}
+.sidebar-live { box-shadow: inset 3px 0 0 var(--warn); }
+.doc-link {
+  font: inherit; font-size: 11.5px; font-weight: 550;
+  padding: 3px 10px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--line-strong); background: var(--panel); color: var(--accent-soft);
+}
+.doc-link:hover:not(:disabled) { border-color: var(--accent); }
+.doc-link:disabled { opacity: 0.55; cursor: default; }
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+}

@@ -1,0 +1,11 @@
+import { createRoot } from 'react-dom/client'
+import { QgProvider } from '@qg/ui/chakra'
+import '@qg/ui/tokens.css'
+import '@qg/ui/shell.css'
+import '@qg/ui/patterns.css'
+import '@qg/ui/settings.css'
+import './module.css'
+import './ports.css'
+import Ports from './Ports.jsx'
+import DevDashModule from './Module.jsx'
+createRoot(document.getElementById('root')).render(<QgProvider><div className="devdash-root"><DevDashModule PortsView={Ports} /></div></QgProvider>)
