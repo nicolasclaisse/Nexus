@@ -1,1 +1,1 @@
-{"id":"trello","name":"Trello","version":"0.1.0","apiVersion":1,"frontend":"web","backend":"server/index.mjs"}
+{"id":"trello","name":"Trello","version":"0.1.1","apiVersion":1,"frontend":"web","backend":"server/index.mjs"}

@@ -32,6 +32,7 @@ jobs:
           [[ "$GITHUB_REF_NAME" == "addon/$id/v$version" ]] || { echo "Tag and manifest versions differ"; exit 1; }
           echo "id=$id" >> "$GITHUB_OUTPUT"
       - run: yarn build:electron
+      - run: yarn build:devdash-release
       - run: yarn test
       - run: yarn build:${{ steps.addon.outputs.id }}-release
       - name: Publish release
